@@ -1,0 +1,38 @@
+# Keeps the build context to what the image actually needs.
+#
+# sidecar.Dockerfile copies exactly one thing from this context --
+# `python-sidecar/betteronion/` (lines 100 and 112). Everything else in the
+# runtime image arrives via `COPY --from=build`, so nothing below is reachable
+# by any COPY in the current Dockerfile.
+
+# Python bytecode. THE reason this file exists: without it, COPY bakes the
+# host's __pycache__ into the image -- bytecode compiled by whatever Python is
+# on the build machine, shipped alongside a different interpreter. Stale or
+# mismatched .pyc files are silently preferred over the .py next to them.
+**/__pycache__
+*.pyc
+*.pyo
+
+# Test and tooling state
+.pytest_cache/
+python-sidecar/tests/
+python-sidecar/pytest.ini
+
+# Repo furniture -- not image content
+.git
+.gitignore
+.dockerignore
+docs/
+verify-image.sh
+
+# Runs on the sensor, not in the image: it is copied to
+# /nsm/graphblas/config.json on the box, never baked in.
+config.example.json
+
+# macOS Finder metadata
+.DS_Store
+
+# Sidecar output, if anyone ran it locally
+*.grb
+*.tar
+*-findings.ndjson

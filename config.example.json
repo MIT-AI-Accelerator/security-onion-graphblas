@@ -1,0 +1,9 @@
+{
+  "_comment": "Copy to /nsm/graphblas/config.json on the Security Onion box. Re-read on EVERY pass, so edits take effect on the next cycle without restarting the container. Only these keys are hot-reloadable; globs and paths are restart-only because changing them mid-flight would invalidate the saved read offsets.",
+
+  "window_packets": 131072,
+  "poll_seconds": 30,
+  "baseline_windows": 24,
+  "top_n": 10,
+  "findings": "/nsm/graphblas/findings/betteronion-findings.ndjson"
+}

@@ -1,0 +1,18 @@
+# Python bytecode. Regenerated on every run, and architecture- and
+# version-specific -- committing it means the image can pick up bytecode built
+# for a different Python than the one it ships.
+__pycache__/
+*.pyc
+*.pyo
+
+# pytest's cache of the last run's results. Local state, never shared.
+.pytest_cache/
+
+# macOS Finder metadata
+.DS_Store
+
+# Sidecar output, if anyone runs it locally rather than in the container.
+# In production these live under /nsm/graphblas on the sensor, not in the repo.
+*.grb
+*.tar
+*-findings.ndjson
